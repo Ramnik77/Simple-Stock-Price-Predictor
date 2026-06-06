@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset = "UTF-8">
+        <title>Stock Price Predictor</title>
+        <style>
+            body {
+                font-family: Arial,sans-serif;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                background:rgb(178, 230, 159);
+            }
+            .container{
+                background:rgb(141, 141, 141);
+                padding: 30px;
+                border-radius: 10px;
+                text-align: center;
+                box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            }
+            input[type="number"] {
+                padding: 10px;
+                font-size: 16px;
+                margin: 10px 0;
+                width:200px;
+            }
+            button{
+                background:#417474;
+                color:white;
+                border:none;
+                cursor:pointer;
+                padding: 10px 20px;
+                font-size: 16px;
+
+
+            }
+            button:hover{
+                background:#1b2c1e;
+            }
+            h1{
+                text-align: center;
+            }
+        </style> 
+    </head>
+    <body>
+        <div class="container">
+            <h1>STOCK PRICE PREDICTOR</h1>
+            <form method="POST" action="/predict">
+                <label>Enter Open Price:</label><br>
+                <input type="number" name="open_price" step="any" required placeholder="e.g. 105"><br>
+                <button type="submit">Predict</button>
+            </form>
+            {% if prediction_text %}
+            <P>{{prediction_text}}</P>
+            {% elif error %}
+            <p style="color: rgb(84, 15, 29);">{{error}}</p>
+            {% endif %}
+        </div>
+    </body>
+</html>
